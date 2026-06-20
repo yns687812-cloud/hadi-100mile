@@ -1,0 +1,132 @@
+# ============================================================
+# DECAP CMS — Configuration du CMS d'administration
+# ============================================================
+# Documentation : https://decapcms.org/docs/
+# ============================================================
+
+# ── Backend : Git Gateway via Netlify ──
+# Git Gateway communique avec GitHub/GitLab via Netlify.
+# L'authentification est gérée par Netlify Identity.
+local_backend: true
+backend:
+  name: git-gateway
+  branch: main  # ⚠️ Changez en "master" si votre branche principale s'appelle master
+
+# ── Gestion des médias (images) ──
+# Les images uploadées par le client seront stockées ici :
+media_folder: "public/images/uploads"  # Dossier physique dans le repo Git
+public_folder: "/images/uploads"       # Chemin utilisé dans le JSON (URL publique)
+
+# ── Langue de l'interface admin ──
+locale: "fr"
+
+# ── Slug (identifiants d'URL) ──
+slug:
+  encoding: "ascii"
+  clean_accents: true
+
+# ============================================================
+# COLLECTIONS — Définition du catalogue produits
+# ============================================================
+collections:
+  - name: "products"
+    label: "🛍️ Catalogue Produits"
+    # ── Type "file" : un seul fichier JSON contenant tous les produits ──
+    files:
+      - name: "product-list"
+        label: "Liste des Produits"
+        file: "public/data/products.json"
+        format: "json"
+        description: "Gérez tous les produits de votre boutique depuis cette interface."
+        fields:
+          - name: "items"
+            label: "Produits"
+            widget: "list"
+            label_singular: "Produit"
+            summary: "{{fields.title}} — {{fields.price}} DA ({{fields.category}})"
+            # ── Champs de chaque produit ──
+            fields:
+              # ID unique (timestamp auto-généré)
+              - name: "id"
+                label: "ID (ne pas modifier)"
+                widget: "number"
+                value_type: "int"
+                hint: "Identifiant unique du produit. Utilisez un timestamp (ex: 1719000001) ou un entier séquentiel."
+
+              # Nom du produit
+              - name: "title"
+                label: "Nom du produit"
+                widget: "string"
+                hint: "Ex: Veste en Cuir Premium"
+
+              # Description
+              - name: "description"
+                label: "Description"
+                widget: "text"
+                hint: "Description détaillée du produit (2-3 phrases)."
+
+              # Catégorie (menu déroulant)
+              - name: "category"
+                label: "Catégorie"
+                widget: "select"
+                options:
+                  - "Vestes"
+                  - "T-Shirts"
+                  - "Chemises"
+                  - "Pantalons"
+                  - "Chaussures"
+                  - "Accessoires"
+                  - "Robes"
+                  - "Sacs"
+                hint: "Sélectionnez la catégorie du produit."
+
+              # Prix actuel
+              - name: "price"
+                label: "Prix (DA)"
+                widget: "number"
+                value_type: "int"
+                min: 0
+                hint: "Prix de vente actuel en Dinars Algériens."
+
+              # Ancien prix (promotions)
+              - name: "oldPrice"
+                label: "Ancien Prix (DA) — Optionnel"
+                widget: "number"
+                value_type: "int"
+                required: false
+                hint: "Ancien prix barré pour afficher une promotion. Laissez vide si pas de promo."
+
+              # Images (carrousel — upload multiple)
+              - name: "images"
+                label: "Images du produit"
+                widget: "list"
+                label_singular: "Image"
+                summary: "{{fields.image}}"
+                min: 1
+                max: 5
+                field:
+                  name: "image"
+                  label: "Image"
+                  widget: "image"
+                  hint: "Importez une image depuis votre PC (JPG, PNG, WebP)."
+
+              # Couleurs disponibles
+              - name: "colors"
+                label: "Couleurs disponibles — Optionnel"
+                widget: "list"
+                required: false
+                hint: "Ajoutez les couleurs une par une (ex: Rouge, Noir, Bleu)."
+
+              # Tailles disponibles
+              - name: "sizes"
+                label: "Tailles disponibles — Optionnel"
+                widget: "list"
+                required: false
+                hint: "Ajoutez les tailles une par une (ex: S, M, L, XL ou 38, 40, 42)."
+
+              # Badge Nouveau
+              - name: "isNew"
+                label: "Badge « Nouveau »"
+                widget: "boolean"
+                default: false
+                hint: "Cochez pour afficher le badge 'Nouveau' sur ce produit."

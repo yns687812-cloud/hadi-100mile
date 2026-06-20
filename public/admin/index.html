@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — Gestion des Produits</title>
+
+  <!-- ============================================================
+       DECAP CMS (anciennement Netlify CMS)
+       ============================================================
+       Ce fichier charge :
+       1. Netlify Identity Widget → Connexion email/mot de passe
+       2. Decap CMS → Interface d'administration
+       ============================================================ -->
+
+  <!-- 1) Netlify Identity Widget — Authentification -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body>
+  <!-- 2) Decap CMS — Chargement de l'app admin -->
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+
+  <!-- 3) Redirection post-login : renvoie vers /admin/ après authentification -->
+  <script>
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", function(user) {
+        if (!user) {
+          window.netlifyIdentity.on("login", function() {
+            document.location.href = "/admin/";
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>

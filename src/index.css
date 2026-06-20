@@ -1,0 +1,189 @@
+/* ============================================================
+   INDEX.CSS — Point d'entrée des styles
+   ============================================================
+   🎨 PERSONNALISATION DU THÈME :
+   Pour changer les couleurs principales du template pour un nouveau client,
+   modifiez les variables CSS ci-dessous dans le bloc @theme.
+   
+   --color-primary    : Couleur d'accent principale (boutons, liens)
+   --color-primary-*  : Variantes de la couleur principale
+   --color-surface-*  : Couleurs de fond des cartes, modales, etc.
+   --color-text-*     : Couleurs de texte
+   ============================================================ */
+
+@import "tailwindcss";
+
+@theme {
+  /* ── Couleurs principales (Charcoal & Or Champagne) ── */
+  --color-primary: #0f0f11;
+  --color-primary-light: #2c2c30;
+  --color-primary-dark: #000000;
+  --color-primary-hover: #1b1b1f;
+
+  /* ── Couleurs d'accent (bouton WhatsApp, badges) ── */
+  --color-accent: #25D366;
+  --color-accent-hover: #1da851;
+  --color-promo: #bd9a5f; /* Or Champagne pour les réductions/promos */
+  --color-new: #4a4a4d;   /* Nouveau badge en ardoise chic */
+
+  /* ── Surfaces ── */
+  --color-surface: #ffffff;
+  --color-surface-secondary: #faf9f6; /* Ivoire très doux */
+  --color-surface-tertiary: #f4f3ee;
+  --color-surface-hover: #eae9e2;
+
+  /* ── Textes ── */
+  --color-text-primary: #151518;
+  --color-text-secondary: #63636c;
+  --color-text-muted: #9a9a9f;
+  --color-text-inverse: #ffffff;
+
+  /* ── Bordures ── */
+  --color-border: #e8e7e1;
+  --color-border-strong: #d2d0c6;
+
+  /* ── Typographie ── */
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+}
+
+/* ── Base ── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-surface-secondary);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar personnalisée ── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ── Masquer scrollbar horizontal ── */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ── Animations personnalisées ── */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-badge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-badge {
+  animation: pulse-badge 2s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+/* ── Utilitaires modale ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 50;
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* ── Masquer le scroll du body quand la modale est ouverte ── */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* ── Line clamp ── */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

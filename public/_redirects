@@ -1,0 +1,4 @@
+# Netlify Redirects — SPA fallback
+# Toutes les routes non-fichier redirigent vers index.html (React Router)
+# Le dossier /admin/ est géré par son propre index.html (Decap CMS)
+/*    /index.html   200
