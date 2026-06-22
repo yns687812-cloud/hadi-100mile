@@ -23,7 +23,7 @@ import AdminProductModal from './AdminProductModal';
  */
 export default function Catalog({ products, searchQuery, onAddProduct, onUpdateProduct, onDeleteProduct }) {
   const [selectedCategory, setSelectedCategory] = useState('Tous');
-  const [sortBy, setSortBy] = useState('default');
+  const [sortBy, setSortBy] = useState('new');
   const [selectedProduct, setSelectedProduct] = useState(null); // Modale commande client
   const [editingProduct, setEditingProduct] = useState(null);   // Modale édition admin
   const [showAddModal, setShowAddModal] = useState(false);      // Modale ajout admin
@@ -66,8 +66,7 @@ export default function Catalog({ products, searchQuery, onAddProduct, onUpdateP
       case 'price-desc':
         result.sort((a, b) => b.price - a.price);
         break;
-      default:
-        break;
+
     }
 
     return result;
@@ -171,7 +170,6 @@ export default function Catalog({ products, searchQuery, onAddProduct, onUpdateP
                 paddingRight: '32px',
               }}
             >
-              <option value="default">Trier par</option>
               <option value="new">Nouveautés</option>
               <option value="price-asc">Prix : Croissant</option>
               <option value="price-desc">Prix : Décroissant</option>
@@ -195,38 +193,8 @@ export default function Catalog({ products, searchQuery, onAddProduct, onUpdateP
             </button>
           ))}
         </div>
-
-        {/* Menu de tri (mobile) */}
-        <div className="shrink-0">
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            className="px-4 py-2 text-sm rounded-lg border border-border bg-surface text-text-primary
-                       appearance-none cursor-pointer
-                       focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary
-                       transition-all duration-200"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236b7280' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E")`,
-              backgroundRepeat: 'no-repeat',
-              backgroundPosition: 'right 12px center',
-              paddingRight: '32px',
-            }}
-          >
-            <option value="default">Trier par</option>
-            <option value="new">Nouveautés</option>
-            <option value="price-asc">Prix : Croissant</option>
-            <option value="price-desc">Prix : Décroissant</option>
-          </select>
-        </div>
       </div>
 
-      {/* ── Compteur de résultats ── */}
-      <p className="text-sm text-text-muted mb-4">
-        {filteredProducts.length} produit{filteredProducts.length > 1 ? 's' : ''} trouvé{filteredProducts.length > 1 ? 's' : ''}
-        {searchQuery && (
-          <span> pour « <span className="font-medium text-text-primary">{searchQuery}</span> »</span>
-        )}
-      </p>
 
       {/* ── Grille de produits ── */}
       {filteredProducts.length > 0 ? (

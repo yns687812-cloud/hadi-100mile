@@ -9,7 +9,7 @@
 
 // ── Numéro WhatsApp du vendeur (format international sans +) ──
 // Exemple : "213XXXXXXXXX" pour un numéro algérien
-export const SELLER_PHONE = "213XXXXXXXXX";
+export const SELLER_PHONE = "213699691941";
 
 // ── Nom de la boutique ──
 export const STORE_NAME = "Ma Boutique";

@@ -37,10 +37,7 @@ export default function ProductModal({ product, onClose }) {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Communes de la wilaya sélectionnée
-  const communes = selectedWilaya
-    ? wilayasData.find((w) => w.name === selectedWilaya)?.communes || []
-    : [];
+
 
   // Prix total calculé
   const totalPrice = product.price * quantity;
@@ -78,7 +75,7 @@ export default function ProductModal({ product, onClose }) {
     else if (!/^(0[567]\d{8})$/.test(clientPhone.trim()))
       newErrors.phone = 'Numéro invalide (ex: 0555123456)';
     if (!selectedWilaya) newErrors.wilaya = 'Veuillez sélectionner une wilaya';
-    if (!selectedCommune) newErrors.commune = 'Veuillez sélectionner une commune';
+    if (!selectedCommune.trim()) newErrors.commune = 'Veuillez entrer votre commune';
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   }, [hasColors, hasSizes, selectedColor, selectedSize, clientName, clientPhone, selectedWilaya, selectedCommune]);
@@ -408,37 +405,28 @@ export default function ProductModal({ product, onClose }) {
                 >
                   <option value="">Sélectionner une wilaya *</option>
                   {wilayasData.map((w) => (
-                    <option key={w.id} value={w.name}>
-                      {w.id < 10 ? `0${w.id}` : w.id} - {w.name}
+                    <option key={w} value={w}>
+                      {w}
                     </option>
                   ))}
                 </select>
                 {errors.wilaya && <p className="text-promo text-xs mt-1.5 font-medium">{errors.wilaya}</p>}
               </div>
 
-              {/* Commune */}
+              {/* Commune / Adresse */}
               <div>
-                <select
+                <input
+                  type="text"
+                  placeholder="Commune / Adresse de livraison *"
                   value={selectedCommune}
                   onChange={(e) => { setSelectedCommune(e.target.value); setErrors(prev => ({ ...prev, commune: undefined })); }}
                   disabled={!selectedWilaya}
                   className={`w-full px-4 py-3 rounded-lg border text-sm transition-all duration-300
-                             bg-surface text-text-primary appearance-none cursor-pointer
+                             bg-surface text-text-primary placeholder:text-text-muted
                              focus:outline-none focus:ring-2 focus:ring-[#bd9a5f]/20 focus:border-[#bd9a5f]
                              disabled:opacity-50 disabled:cursor-not-allowed
-                             ${errors.commune ? 'border-promo ring-1 ring-promo/20' : 'border-border'}
-                             ${!selectedCommune ? 'text-text-muted' : ''}`}
-                  style={{
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236b7280' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E")`,
-                    backgroundRepeat: 'no-repeat',
-                    backgroundPosition: 'right 16px center',
-                  }}
-                >
-                  <option value="">Sélectionner une commune *</option>
-                  {communes.map((c) => (
-                    <option key={c} value={c}>{c}</option>
-                  ))}
-                </select>
+                             ${errors.commune ? 'border-promo ring-1 ring-promo/20' : 'border-border'}`}
+                />
                 {errors.commune && <p className="text-promo text-xs mt-1.5 font-medium">{errors.commune}</p>}
               </div>
 
